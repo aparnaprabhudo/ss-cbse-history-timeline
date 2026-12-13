@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CBSE Class 10 Social Science — History Timeline</title>
+  <meta name="description" content="Scrollable parchment timeline of key CBSE Class 10 Social Science dates for board exam preparation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">📜</span>
+      <div>
+        <h1>CBSE Class 10 · Social Science Timeline</h1>
+        <p>Print culture · Nationalism · Freedom struggle · Democracy · Development</p>
+      </div>
+    </div>
+    <div class="controls">
+      <label class="search">
+        <span class="sr-only">Search events</span>
+        <input id="search" type="search" placeholder="Search year or event…" autocomplete="off" />
+      </label>
+      <button type="button" id="btn-start" title="Jump to start">⟵ Start</button>
+      <button type="button" id="btn-end" title="Jump to end">End ⟶</button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage" tabindex="0" aria-label="Horizontal history timeline">
+    <div class="hint" id="hint">Scroll sideways · drag · or use ← → keys</div>
+    <div class="track" id="track">
+      <svg class="wave" id="wave" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="nodes" id="nodes"></div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span id="counter">68 events</span>
+    <span class="sep">·</span>
+    <span>Images via Wikimedia Commons</span>
+    <span class="sep">·</span>
+    <span>For board exam revision — not a substitute for NCERT</span>
+  </footer>
+
+  <dialog id="lightbox" class="lightbox">
+    <form method="dialog">
+      <button type="submit" class="close" aria-label="Close">×</button>
+    </form>
+    <img id="lb-img" alt="" />
+    <div class="lb-copy">
+      <div class="lb-year" id="lb-year"></div>
+      <h2 id="lb-title"></h2>
+      <p id="lb-detail"></p>
+    </div>
+  </dialog>
+
+  <script src="events.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

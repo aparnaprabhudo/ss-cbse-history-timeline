@@ -27,13 +27,19 @@
 
   const STATIC_FALLBACKS = {
     Printing_in_Goa: "Goa",
-    Ahmedabad_mill_strike: "Mahatma_Gandhi",
-    Rashsundari_Devi: "Bengali_literature",
+    Ahmedabad: "Mahatma_Gandhi",
     London_Conference_of_1832: "Greek_War_of_Independence",
     "Silesian_weavers'_uprising": "Revolutions_of_1848",
     Wildlife_Protection_Act,_1972: "Bengal_tiger",
+    Project_Tiger: "Bengal_tiger",
     Consumer_Protection_Act,_1986: "Supreme_Court_of_India",
-    "Women's_Reservation_Bill": "Parliament_of_India"
+    Economic_liberalisation_in_India: "Manmohan_Singh",
+    Rural_development: "India",
+    Mahatma_Gandhi_National_Rural_Employment_Guarantee_Act: "India",
+    "Women's_Reservation_Bill": "Parliament_of_India",
+    Vernacular_Press_Act: "British_Raj",
+    Dominion_of_Ceylon: "Sri_Lanka",
+    Sinhala_Only_Act: "Sri_Lanka"
   };
 
   const imgCache = new Map();
@@ -50,23 +56,30 @@
 
     const tryTitles = [title, STATIC_FALLBACKS[title]].filter(Boolean);
     for (const t of tryTitles) {
-      try {
-        const url =
-          "https://en.wikipedia.org/api/rest_v1/page/summary/" +
-          encodeURIComponent(t.replace(/ /g, "_"));
-        const res = await fetch(url, { headers: { Accept: "application/json" } });
-        if (!res.ok) continue;
-        const data = await res.json();
-        const src =
-          (data.originalimage && data.originalimage.source) ||
-          (data.thumbnail && data.thumbnail.source) ||
-          null;
-        if (src) {
-          imgCache.set(title, src);
-          return src;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const url =
+            "https://en.wikipedia.org/api/rest_v1/page/summary/" +
+            encodeURIComponent(t.replace(/ /g, "_"));
+          const res = await fetch(url, { headers: { Accept: "application/json" } });
+          if (res.status === 429) {
+            await new Promise((r) => setTimeout(r, 600 * (attempt + 1)));
+            continue;
+          }
+          if (!res.ok) break;
+          const data = await res.json();
+          const src =
+            (data.originalimage && data.originalimage.source) ||
+            (data.thumbnail && data.thumbnail.source) ||
+            null;
+          if (src) {
+            imgCache.set(title, src);
+            return src;
+          }
+          break;
+        } catch (_) {
+          await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
         }
-      } catch (_) {
-        /* try next */
       }
     }
     imgCache.set(title, null);
